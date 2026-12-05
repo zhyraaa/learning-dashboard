@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Space</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- HEADER -->
+        <header class="header">
+            <div class="brand">
+                <p class="eyebrow">PERSONAL LEARNING SYSTEM</p>
+                <h1>MY LEARNING SPACE<span>.</span></h1>
+                <p class="subtitle">Build knowledge. Test. Apply.</p>
+            </div>
+
+            <div class="header-right">
+                <div class="clock-box">
+                    <span class="label">LOCAL TIME</span>
+                    <div id="clock">00:00:00</div>
+                    <div id="date">Loading date...</div>
+                </div>
+
+                <button id="theme-toggle" class="theme-toggle"
+                        aria-label="Toggle dark mode"
+                        title="Toggle dark mode">
+                    ◐
+                </button>
+            </div>
+        </header>
+
+        <!-- SUBJECTS -->
+        
+        <div class="container">
+            <section class="section">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR SUBJECTS / 03</p>
+                        <h2>Areas of Study</h2>
+                    </div>
+                    <span class="small-label">KNOWLEDGE BASE</span>
+                </div>
+
+                    <div class="subject-grid">
+
+                    <article class="subject-card subject-card1">
+                        <div class="subject-top">
+                            <span class="subject-icon">∑</span>
+                            <span class="subject-number">01</span>
+                        </div>
+                        <h3>Mathematics</h3>
+                        <p>Logic, structures & proofs</p>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="math-progress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>Learning progress</span>
+                            <span class="subject-percent" data-subject="math">0%</span>
+                        </div>
+                        <button class="subject-link" data-target="math">
+                            OPEN SUBJECT ↗
+                        </button>
+                    </article>
+
+                    <article class="subject-card subject-card2">
+                        <div class="subject-top">
+                            <span class="subject-icon">φ</span>
+                            <span class="subject-number">02</span>
+                        </div>
+                        <h3>Physics</h3>
+                        <p>Models, laws & the universe</p>
+                        <div class="progress-track">
+                            <div class="progress-fill physics-fill" id="physics-progress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>Learning progress</span>
+                            <span class="subject-percent" data-subject="physics">0%</span>
+                        </div>
+                        <button class="subject-link" data-target="physics">
+                            OPEN SUBJECT ↗
+                        </button>
+                    </article>
+
+                    <article class="subject-card subject-card3">
+                        <div class="subject-top">
+                            <span class="subject-icon">&lt;/&gt;</span>
+                            <span class="subject-number">03</span>
+                        </div>
+                        <h3>Programming</h3>
+                        <p>Algorithms, systems & projects</p>
+                        <div class="progress-track">
+                            <div class="progress-fill programming-fill" id="programming-progress"></div>
+                        </div>
+                        <div class="progress-info">
+                            <span>Learning progress</span>
+                            <span class="subject-percent" data-subject="programming">0%</span>
+                        </div>
+                        <button class="subject-link" data-target="programming">
+                            OPEN SUBJECT ↗
+                        </button>
+                    </article>
+
+                    </div>
+            </section>
+
+            <!-- CURRENT FOCUS -->
+            <section class="focus-panel">
+                <div class="focus-main">
+                    <p class="eyebrow">CURRENT FOCUS</p>
+                    <h2 id="focus-title">Choose your next topic.</h2>
+                    <p id="focus-description">
+                        Select an incomplete roadmap stage to begin.
+                    </p>
+                </div>
+                <div class="focus-status">
+                    <span class="status-dot"></span>
+                    <span id="focus-status">READY TO LEARN</span>
+                </div>
+            </section>
+
+            <!-- ROADMAP -->
+            <section class="section roadmap-section" id="roadmap">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR LEARNING PROCESS</p>
+                        <h2>Learning Roadmap</h2>
+                    </div>
+                    <span class="small-label" id="overall-count">
+                        0 / 18 COMPLETED
+                    </span>
+                </div>
+
+                <div class="overall-track">
+                    <div id="overall-progress"></div>
+                </div>
+
+                <div class="roadmap-list">
+
+                    <article class="roadmap-card" data-stage="1">
+                        <div class="stage-number">01</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Basic Prerequisites</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Terms, notation, units & prior knowledge.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Review basic terminology</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Understand symbols and notation</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Check prerequisite knowledge</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card" data-stage="2">
+                        <div class="stage-number">02</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Conceptual Understanding</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Meaning, intuition, examples & explanations.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Explain the concept in my own words</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Explore examples and counterexamples</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Connect the concept to prior knowledge</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card" data-stage="3">
+                        <div class="stage-number">03</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Derivations & Proofs</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Origins of formulas, assumptions & limitations.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Understand where the formula comes from</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Follow the derivation step by step</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Identify assumptions and limitations</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card" data-stage="4">
+                        <div class="stage-number">04</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Problem Solving</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Basic exercises to multi-concept problems.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Solve basic problems independently</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Practice challenging problems</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Review mistakes and explain solutions</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card" data-stage="5">
+                        <div class="stage-number">05</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Real-World Applications</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Connect theory with real systems and phenomena.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Find a real-world application</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Build a simple mathematical model</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Evaluate assumptions and results</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="roadmap-card" data-stage="6">
+                        <div class="stage-number">06</div>
+                        <div class="stage-content">
+                            <div class="stage-heading">
+                                <h3>Projects & Integration</h3>
+                                <span class="stage-status">NOT STARTED</span>
+                            </div>
+                            <p>Apply knowledge through software and projects.</p>
+                            <div class="task-list">
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Build a small practical project</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Integrate theory with programming</span>
+                                </label>
+                                <label class="task">
+                                    <input type="checkbox">
+                                    <span>Test, document and improve the project</span>
+                                </label>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="footer">
+                <span>BUILD KNOWLEDGE. TEST. APPLY.</span>
+                <button id="reset-progress" class="reset-button">
+                    RESET CHECKLIST
+                </button>
+                <span>LEARNING SYSTEM / V.01</span>
+            </footer>
+        </div>
+
+        <!-- MATHEMATICS SUBJECT PANEL -->
+        <div class="math-subject" id="math-subject-panel">
+            <article class="fsubject-container">
+                <div class="subject-detail-header">
+                    <div>
+                        <p class="eyebrow">MATHEMATICS / SUBJECT</p>
+                        <h3>Mathematics Syllabus</h3>
+                    </div>
+                    <button type="button" class="back-button">← BACK</button>
+                </div>
+                <p class="subject-detail-description">Explore the syllabus and check off completed topics.</p>
+
+                <section class="syllabus-section">
+                    <h4>Phase E</h4>
+                    <div class="subject-grid-math">
+                        <article class="subject-container">
+                            <p class="material">ADVANCED ALGEBRA AND FUNCTIONS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Exponents</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Logarithms</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Quadratic functions</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Non-linear polynomial modeling</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">BASIC 2D &amp; 3D VECTORS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Vector notation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Vector operations</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Vector components</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Orthogonal projections</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">ANALYTICAL TRIGONOMETRY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Sine and cosine</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Tangent</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Polar to Cartesian coordinates</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Double-angle identities</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">STATISTICS AND PROBABILITY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Normal distribution</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Standard deviation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Variance</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Discrete probability</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>Phase F</h4>
+                    <div class="subject-grid-math">
+                        <article class="subject-container">
+                            <p class="material">MATRICES AND TRANSFORMATIONS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Matrix operations</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Determinants</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Inverses</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>3D SO(3) rotation matrices</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">CALCULUS: DERIVATIVES</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Instantaneous rate of change</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Chain rule</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Basic implicit differentiation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Partial derivatives</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">CALCULUS: INTEGRALS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Riemann integrals</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Definite and indefinite integrals</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Euler numerical integration</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">3D ANALYTICAL GEOMETRY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Spatial vectors</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Equations of lines and planes in 3D</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Euclidean distance</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>University Enrichment</h4>
+                    <div class="subject-grid-math">
+                        <article class="subject-container">
+                            <p class="material">DIFFERENTIAL EQUATIONS (ODE)</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Linear first- and second-order ODEs</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Spring damping system models</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">NUMERICAL COMPUTATIONAL METHODS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Fourth-order Runge-Kutta (RK4)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Newton-Raphson roots</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">CONTROL ALGORITHMS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Proportional-integral-derivative controllers</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Closed-loop error minimization</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">ADVANCED ALGEBRA: QUATERNIONS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Hypercomplex numbers: w + xi + yj + zk</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>SLERP operations</span></label>
+                        </article>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <!-- PHYSICS SUBJECT PANEL -->
+        <div class="phy-subject" id="phy-subject-panel">
+            <article class="gsubject-container">
+                <div class="subject-detail-header">
+                    <div>
+                        <p class="eyebrow">PHYSICS / SUBJECT</p>
+                        <h3>Physics Syllabus</h3>
+                    </div>
+                    <button type="button" class="back-button">← BACK</button>
+                </div>
+                <p class="subject-detail-description">Explore the syllabus and check off completed topics.</p>
+
+                <section class="syllabus-section">
+                    <h4>Phase E</h4>
+                    <div class="subject-grid-physics">
+                        <article class="subject-container">
+                            <p class="material">MEASUREMENT &amp; FORCE VECTORS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Uncertainty of measuring instruments</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Dimensional analysis</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Resultant 3D forces</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Component decomposition</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">KINEMATICS OF UNIFORMLY ACCELERATED &amp; PARABOLIC MOTION</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Uniformly accelerated linear motion</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>2D projectile trajectories</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Centripetal acceleration</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">NEWTON'S LAWS OF MOTION</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Newton's first, second and third laws</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Static and kinetic friction</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Free body diagrams (FBD)</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">UNIVERSAL GRAVITATION &amp; KEPLER'S LAWS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Newton's law of gravitation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Gravitational acceleration varies with altitude</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Kepler's laws I, II, III</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>Phase F</h4>
+                    <div class="subject-grid-physics">
+                        <article class="subject-container">
+                            <p class="material">FLUID STATICS &amp; DYNAMICS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Continuity equation</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Bernoulli's law</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Fluid viscosity</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Reynolds number</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">ROTATIONAL DYNAMICS &amp; RIGID BODIES</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Torque (τ)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Body moment of inertia (I)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Angular momentum</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Gyroscope precession</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">WORK, ENERGY &amp; MOMENTUM</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Law of conservation of mechanical energy</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Impulse collision</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Rocket mass changes</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">THERMODYNAMICS &amp; IDEAL GASES</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Ideal gas equation (PV = nRT)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Brayton cycle gas turbine</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Thermal efficiency</span></label>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="syllabus-section">
+                    <h4>University Enrichment</h4>
+                    <div class="subject-grid-physics">
+                        <article class="subject-container">
+                            <p class="material">ELECTROMAGNETIC WAVES &amp; DOPPLER EFFECT</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Electromagnetic spectrum</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Doppler frequency (Δf/f = v/c)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Radar signal reflection</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">SPECIAL AND GENERAL RELATIVITY</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Kinematic time dilation (speed effect)</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Einstein's spacetime curvature</span></label>
+                        </article>
+                        <article class="subject-container">
+                            <p class="material">RADIATION &amp; PARTICLE PHYSICS</p>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>High-energy cosmic rays</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Ionization semi-conductors</span></label>
+                            <label class="syllabus-task"><input type="checkbox" class="subchecks"><span>Solar flares (CMEs)</span></label>
+                        </article>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+        <!-- PROGRAMMING SUBJECT PANEL -->
+        <div class="programming-subject" id="programming-subject-panel">
+            <article class="psubject-container">
+                <div class="subject-detail-header">
+                    <div>
+                        <p class="eyebrow">PROGRAMMING / SUBJECT</p>
+                        <h3>Programming Syllabus</h3>
+                    </div>
+                    <button type="button" class="back-button">← BACK</button>
+                </div>
+                <p class="subject-detail-description">Add your own topics and check them off as you complete them.</p>
+
+                <section class="syllabus-section">
+                    <h4>My Syllabus</h4>
+                    <div class="subject-grid-program">
+                        <article class="subject-container">
+                            <p class="material">PROGRAMMING TASKS</p>
+                            <div class="syllabus-topic">
+                                <input type="text" class="syllabus-topic-title" placeholder="Add Title" aria-label="Title for programming syllabus">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 1 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 01" aria-label="Syllabus task 1">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 2 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 02" aria-label="Syllabus task 2">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 3 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 03" aria-label="Syllabus task 3">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 4 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 04" aria-label="Syllabus task 4">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 5 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 05" aria-label="Syllabus task 5">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 6 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 06" aria-label="Syllabus task 6">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 7 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 07" aria-label="Syllabus task 7">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 8 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 08" aria-label="Syllabus task 8">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 9 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 09" aria-label="Syllabus task 9">
+                            </div>
+                            <div class="syllabus-task">
+                                <input type="checkbox" class="subchecks" aria-label="Mark syllabus task 10 complete">
+                                <input type="text" class="syllabus-topic-input" placeholder="Add syllabus task 10" aria-label="Syllabus task 10">
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </article>
+        </div>
+
+
+        <script src="script.js"></script>
+    </body>
+    </html>

@@ -1,0 +1,827 @@
+
+/* =========================
+   1. VARIABLES & RESET
+========================= */
+
+:root {
+    color-scheme: light;
+
+    --bg: #f1f0ec;
+    --surface: #f8f7f4;
+    --surface-hover: #e9e7e1;
+    --text: #20201f;
+    --muted: #77756f;
+    --border: #c9c7c0;
+    --accent: #33332f;
+    --track: #dedcd5;
+
+    --radius: 12px;
+    --transition: 0.25s ease;
+}
+
+body.dark {
+    color-scheme: dark;
+
+    --bg: #171816;
+    --surface: #20211f;
+    --surface-hover: #292a27;
+    --text: #eeede7;
+    --muted: #a09f97;
+    --border: #42433e;
+    --accent: #deddd5;
+    --track: #363731;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--muted);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--text);
+    color: var(--bg);
+}
+
+/* =========================
+   2. MAIN LAYOUT
+========================= */
+
+.dashboard {
+    width: min(1100px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 52px 0 24px;
+}
+
+.section {
+    margin-top: 56px;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.small-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   3. HEADER & CLOCK
+========================= */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+}
+
+.brand h1 {
+    font-size: clamp(25px, 4vw, 42px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    line-height: 1.25;
+    margin-top: 10px;
+}
+
+.brand h1 span {
+    color: var(--muted);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.clock-box {
+    text-align: right;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+#clock {
+    font-size: 25px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    line-height: 1.4;
+}
+
+#date {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--surface-hover);
+    transform: rotate(-12deg);
+}
+
+/* =========================
+   4. SECTION HEADINGS
+========================= */
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin-top: 5px;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.6px;
+}
+
+/* =========================
+   5. SUBJECT CARDS
+========================= */
+
+.subject-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.subject-card1, .subject-card2, .subject-card3 {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+        transform var(--transition),
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.subject-card1:hover, .subject-card2:hover, .subject-card3:hover {
+    transform: translateY(-4px);
+    border-color: var(--muted);
+}
+
+.subject-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.subject-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.subject-number {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.subject-card h3 {
+    font-size: 18px;
+    font-weight: 650;
+}
+
+.subject-card > p {
+    min-height: 42px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.progress-track,
+.overall-track {
+    height: 4px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--track);
+}
+
+.progress-track {
+    margin-top: 22px;
+}
+
+.progress-fill,
+#overall-progress {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width 0.35s ease;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.subject-percent {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.subject-link {
+    margin-top: 20px;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.subject-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.math-subject,
+.phy-subject,
+.programming-subject {
+    display: none;
+    margin-top: 56px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.math-subject.is-visible,
+.phy-subject.is-visible,
+.programming-subject.is-visible {
+    display: block;
+}
+
+.subject-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.subject-detail-header h3 {
+    margin-top: 6px;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+.back-button {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    padding: 8px 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+.back-button:hover {
+    background: var(--surface-hover);
+}
+
+.subject-detail-description {
+    margin-bottom: 4px;
+    color: var(--muted);
+}
+
+.syllabus-section {
+    margin-top: 24px;
+}
+
+.syllabus-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+
+.syllabus-section h4::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.subject-grid-math {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.subject-grid-physics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.subject-grid-physics .subject-container {
+    min-height: 100%;
+}
+
+.subject-grid-physics .material {
+    min-height: 30px;
+    margin-bottom: 0;
+    transform: translateY(3px);
+}
+
+.subject-grid-program {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+
+.subject-container {
+    display: grid;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+}
+
+.subject-container .material {
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    line-height: 1.4;
+}
+
+.syllabus-topic {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-hover);
+}
+
+.syllabus-topic-title {
+    width: max-content;
+    max-width: 100%;
+    min-width: 1ch;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 14.5px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.syllabus-task {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-hover);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.syllabus-task span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.syllabus-task input[type="checkbox"] {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    accent-color: var(--text);
+}
+
+.syllabus-task input[type="checkbox"]:checked + span {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.syllabus-topic-input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-size: 12px;
+}
+
+.syllabus-topic-input::placeholder {
+    color: var(--muted);
+}
+
+.syllabus-task input[type="checkbox"]:checked ~ .syllabus-topic-input {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+/* =========================
+   6. CURRENT FOCUS
+========================= */
+
+.focus-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 38px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-hover);
+}
+
+.focus-main h2 {
+    margin-top: 7px;
+    font-size: 19px;
+    font-weight: 650;
+}
+
+.focus-main > p:last-child {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.focus-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+/* =========================
+   7. ROADMAP
+========================= */
+
+.roadmap-section {
+    margin-top: 58px;
+}
+
+.overall-track {
+    margin-top: -7px;
+    margin-bottom: 22px;
+}
+
+.roadmap-list {
+    display: grid;
+    gap: 12px;
+}
+
+.roadmap-card {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    transition:
+        border-color var(--transition),
+        background var(--transition);
+}
+
+.roadmap-card:hover {
+    border-color: var(--muted);
+}
+
+.stage-number {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.stage-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.stage-heading h3 {
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.stage-status {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    white-space: nowrap;
+}
+
+.stage-content > p {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.task-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.task {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: var(--text);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.task input {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+    accent-color: var(--text);
+    cursor: pointer;
+}
+
+.task span {
+    transition: color var(--transition);
+}
+
+.task input:checked + span {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+.roadmap-card.completed {
+    border-color: var(--muted);
+}
+
+.roadmap-card.completed .stage-number {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+}
+
+.roadmap-card.in-progress .stage-number {
+    border-color: var(--text);
+    color: var(--text);
+}
+
+/* =========================
+   8. FOOTER
+========================= */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.reset-button {
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: var(--surface-hover);
+}
+
+/* =========================
+   9. RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 760px) {
+    .dashboard {
+        width: calc(100% - 32px);
+        padding-top: 30px;
+    }
+
+    .header {
+        align-items: flex-start;
+    }
+
+    .brand h1 {
+        font-size: 27px;
+        letter-spacing: -1px;
+    }
+
+    .header-right {
+        gap: 8px;
+    }
+
+    #clock {
+        font-size: 19px;
+    }
+
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+    }
+
+    .subject-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-grid-math,
+    .subject-grid-physics,
+    .subject-grid-program {
+        grid-template-columns: 1fr;
+    }
+
+    .math-subject,
+    .phy-subject,
+    .programming-subject {
+        margin-top: 32px;
+        padding: 16px;
+    }
+
+    .subject-card {
+        padding: 18px;
+    }
+
+    .subject-top {
+        margin-bottom: 12px;
+    }
+
+    .subject-card > p {
+        min-height: 0;
+    }
+
+    .section {
+        margin-top: 42px;
+    }
+
+    .focus-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .roadmap-card {
+        grid-template-columns: 36px minmax(0, 1fr);
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .stage-number {
+        width: 34px;
+        height: 34px;
+    }
+
+    .stage-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 420px) {
+    .header {
+        flex-direction: column;
+    }
+
+    .header-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .clock-box {
+        text-align: left;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
